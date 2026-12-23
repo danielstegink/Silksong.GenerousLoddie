@@ -23,11 +23,11 @@ namespace GenerousLoddie.Settings
             if (name.Exists &&
                 description.Exists)
             {
-                loddieMultiplier = config.Bind<float>("Modifier", name, defaultValue, description);
+                loddieMultiplier = config.Bind("Modifier", name, defaultValue, description);
             }
             else
             {
-                loddieMultiplier = config.Bind("Modifier", "Multiplier", defaultValue, "How much to multiply Loddie's reward by");
+                loddieMultiplier = config.Bind("Modifier", "NAME", defaultValue, "DESC");
             }
         }
     }

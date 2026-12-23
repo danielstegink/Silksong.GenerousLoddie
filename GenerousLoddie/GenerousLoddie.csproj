@@ -13,9 +13,6 @@
     <AnalysisMode>recommended</AnalysisMode>
     <!-- Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
-    <RestorePackagesWithLockFile>True</RestorePackagesWithLockFile>
-    <!-- CI environment variable is automatically set by GitHub actions -->
-    <RestoreLockedMode Condition="'$(CI)' == 'true'">True</RestoreLockedMode>
     <!--Allow access of private members at runtime.-->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!--Shortens and anonymizes paths in debug symbols relative to the project directory. Breakpoints will not work, however.-->
@@ -24,6 +21,9 @@
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
+  <ItemGroup>
+    <Content Include="..\languages\en.json" Link="Deployment\Languages\en.json" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
@@ -35,11 +35,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../README.md" Pack="True" PackagePath="README.md" />
-    <None Include="../thunderstore/icon.png" Pack="True" PackagePath="icon.png" />
-    <None Include="..\.github\workflows\build-publish.yml" Link="build-publish.yml" />
-    <None Include="..\CHANGELOG.md" Link="CHANGELOG.md" />
-    <None Include="..\Directory.Build.props" Link="Directory.Build.props" />
-    <None Include="..\thunderstore\thunderstore.toml" Link="thunderstore.toml" />
+    <None Include="../thunderstore/icon.png" Pack="True" PackagePath="icon.png" Link="Deployment\icon.png" />
+    <None Include="..\.github\workflows\build-publish.yml" Link="Deployment\build-publish.yml" />
+    <None Include="..\CHANGELOG.md" Link="Deployment\CHANGELOG.md" />
+    <None Include="..\Directory.Build.props" Link="Deployment\Directory.Build.props" />
+    <None Include="..\thunderstore\thunderstore.toml" Link="Deployment\thunderstore.toml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Deployment\Languages\" />
   </ItemGroup>
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>
